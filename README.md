@@ -400,3 +400,357 @@ In Java:
 ```java
 Math.pow(2, Math.pow(3, 2));
 ```
+
+# DAY 3 – 06-07-2026
+
+## Arithmetic Operations in Java
+
+### Example 1
+
+```java
+int num = 40 / 7;
+System.out.println(num);
+```
+
+**Output**
+
+```text
+5
+```
+
+**Explanation**
+
+- Both operands are integers.
+- Integer division removes the fractional part.
+- Therefore, `40 / 7 = 5`.
+
+---
+
+### Example 2
+
+```java
+float num = 40 / 7;
+System.out.println(num);
+```
+
+**Output**
+
+```text
+5.0
+```
+
+**Explanation**
+
+- `40 / 7` is performed as integer division first.
+- Result is `5`.
+- Then `5` is converted to `5.0` and stored in the float variable.
+
+---
+
+### Example 3
+
+```java
+float num = 40 / 7.0f;
+System.out.println(num);
+```
+
+**Output**
+
+```text
+5.7142854
+```
+
+**Explanation**
+
+- Since one operand is a floating-point number (`7.0f`), floating-point division is performed.
+- The decimal value is preserved.
+
+> **Note:** If written as `int num = 40 / 7.0;`, Java will produce a compilation error because a `double` result cannot be stored directly in an `int`.
+
+---
+
+## Assignment 4
+
+Assignment 4 was given.
+
+---
+
+# Relational Operators
+
+Relational operators compare two values and produce a Boolean result.
+
+## Operators
+
+```text
+<
+>
+<=
+>=
+==
+!=
+```
+
+### Properties
+
+- Input: Numbers
+- Output: Boolean (`true` or `false`)
+- All relational operators are **binary operators**.
+
+### Operator Precedence
+
+Highest → Lowest
+
+1. Arithmetic Operators
+2. Relational Operators
+3. Logical Operators
+4. Assignment Operator
+
+### Post Increment Example
+
+```java
+int num = 5;
+int result = num++;
+```
+
+Execution:
+
+1. `result = 5`
+2. `num` becomes `6`
+
+Final values:
+
+```text
+num = 6
+result = 5
+```
+
+---
+
+## Assignment 5
+
+Assignment 5 was given.
+
+---
+
+## Assignment 6
+
+Assignment 6 was given.
+
+---
+
+# Intervals
+
+## Closed Interval
+
+```
+[10, 20]
+```
+
+Meaning:
+
+- 10 and 20 are included.
+
+Condition:
+
+```java
+i >= 10 && i <= 20
+```
+
+---
+
+## Open Interval
+
+```
+(20, 40)
+```
+
+Meaning:
+
+- 20 and 40 are excluded.
+
+Condition:
+
+```java
+i > 20 && i < 40
+```
+
+---
+
+## Left Open Interval
+
+```
+(15, 25]
+```
+
+Meaning:
+
+- 15 excluded
+- 25 included
+
+Condition:
+
+```java
+i > 15 && i <= 25
+```
+
+---
+
+## For Loop Examples
+
+```java
+for (int i = 1; i <= 10; i++)
+```
+
+Equivalent to
+
+```java
+for (int i = 1; i < 11; i++)
+```
+
+---
+
+# Assignment 7
+
+Assignment 7 was given.
+
+---
+
+# Logical Operators
+
+## Operators
+
+```text
+&
+|
+!
+&&
+||
+```
+
+> **Python supports only short-circuit logical operators:**
+
+```text
+and
+or
+not
+```
+
+### Properties
+
+- Input: Boolean values
+- Output: Boolean value
+
+---
+
+## Example 1 (Short-Circuit OR)
+
+```java
+int a = 3, b = 5, c = 10;
+
+if (a-- <= b || b++ != c)
+    System.out.println("Mysuru");
+else
+    System.out.println("Hunasuru");
+
+System.out.println(a + " " + b + " " + c);
+```
+
+---
+
+## Example 2 (Bitwise OR)
+
+```java
+int a = 3, b = 5, c = 10;
+
+if (a-- <= b | b++ != c)
+    System.out.println("Mysuru");
+else
+    System.out.println("Hunasuru");
+
+System.out.println(a + " " + b + " " + c);
+```
+
+---
+
+## Increment Operator Example
+
+```java
+int x = 4, y = 5, z = 1;
+
+x++;
+System.out.println(x + " " + y + " " + z);
+
+++x;
+System.out.println(x + " " + y + " " + z);
+
+y = z++;
+System.out.println(x + " " + y + " " + z);
+
+x = ++y;
+System.out.println(x + " " + y + " " + z);
+
+z = x++ + ++x;
+System.out.println(x + " " + y + " " + z);
+```
+
+---
+
+# Bitwise Operators
+
+## Operators
+
+```text
+~
+&
+|
+^
+>>
+<<
+```
+
+### Description
+
+| Operator | Meaning |
+|----------|---------|
+| `~` | Bitwise NOT |
+| `&` | Bitwise AND |
+| `|` | Bitwise OR |
+| `^` | Bitwise XOR |
+| `>>` | Right Shift |
+| `<<` | Left Shift |
+
+---
+
+## Pending Topic
+
+- Problems on Bitwise Operators
+
+---
+
+# Expressions Discussed
+
+Arithmetic Expression
+
+```text
+4 + 7 - 2 + 1
+```
+
+Assignment Expression
+
+```text
+x = y
+```
+
+Python Power Operator
+
+```python
+2 ** 3 ** 2
+```
+
+Object Access Example
+
+```java
+obj1.x_axis
+
+Point p = new Point(3, 4);
+```

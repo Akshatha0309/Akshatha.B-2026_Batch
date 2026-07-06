@@ -373,3 +373,519 @@ These programs determine the system's byte order (endianness). On most modern co
 ```text
 System is Little Endian.
 ```
+
+
+# Assignment 4
+
+## How are Floating-Point Numbers Stored Using IEEE 754 Standards?
+
+Computers store floating-point numbers using the **IEEE 754 (Institute of Electrical and Electronics Engineers) Standard**. This standard defines how real (decimal) numbers are represented in binary.
+
+There are two commonly used formats:
+
+### Single Precision (32 bits)
+
+| Field               | Number of Bits |
+| ------------------- | -------------: |
+| Sign                |              1 |
+| Exponent            |              8 |
+| Mantissa (Fraction) |             23 |
+
+```
+ ---------------------------------------------------------
+| Sign (1) | Exponent (8) | Mantissa / Fraction (23) |
+ ---------------------------------------------------------
+```
+
+### Double Precision (64 bits)
+
+| Field               | Number of Bits |
+| ------------------- | -------------: |
+| Sign                |              1 |
+| Exponent            |             11 |
+| Mantissa (Fraction) |             52 |
+
+```
+ ----------------------------------------------------------------------
+| Sign (1) | Exponent (11) | Mantissa / Fraction (52) |
+ ----------------------------------------------------------------------
+```
+
+## Example: Represent 5.75
+
+### Step 1: Convert to Binary
+
+```
+5 = 101₂
+0.75 = 0.11₂
+
+5.75 = 101.11₂
+```
+
+### Step 2: Normalize
+
+Move the binary point after the first `1`.
+
+```
+101.11₂
+
+↓
+
+1.0111 × 2²
+```
+
+### Step 3: Determine the Sign Bit
+
+Since 5.75 is positive,
+
+```
+Sign = 0
+```
+
+### Step 4: Determine the Exponent
+
+For single precision,
+
+```
+Bias = 127
+Actual Exponent = 2
+
+Stored Exponent = 127 + 2 = 129
+```
+
+Binary representation of 129:
+
+```
+10000001
+```
+
+### Step 5: Determine the Mantissa
+
+Ignore the leading `1`.
+
+```
+1.0111
+
+↓
+
+01110000000000000000000
+```
+
+### Final IEEE 754 Representation
+
+```
+0 | 10000001 | 01110000000000000000000
+```
+
+---
+
+## Java Program
+
+```java
+public class FloatBits {
+    public static void main(String[] args) {
+
+        float num = 5.75f;
+
+        int bits = Float.floatToIntBits(num);
+
+        System.out.println("IEEE 754 Representation:");
+
+        for (int i = 31; i >= 0; i--) {
+
+            System.out.print((bits >> i) & 1);
+
+            if (i == 31 || i == 23)
+                System.out.print(" ");
+        }
+    }
+}
+```
+
+### Sample Output
+
+```
+0 10000001 01110000000000000000000
+```
+
+---
+
+## Python Program
+
+```python
+import struct
+
+num = 5.75
+
+bits = struct.unpack('!I', struct.pack('!f', num))[0]
+
+print("IEEE 754 Representation:")
+print(format(bits, "032b"))
+```
+
+---
+
+## C Program
+
+```c
+#include <stdio.h>
+
+union FloatBits {
+    float f;
+    unsigned int i;
+};
+
+int main() {
+
+    union FloatBits data;
+
+    data.f = 5.75f;
+
+    printf("IEEE 754 Representation:\n");
+
+    for (int i = 31; i >= 0; i--) {
+
+        printf("%d", (data.i >> i) & 1);
+
+        if (i == 31 || i == 23)
+            printf(" ");
+    }
+
+    printf("\n");
+
+    return 0;
+}
+```
+
+---
+
+# Assignment 5
+
+## Why Are There No `++` and `--` Operators in Python?
+
+Python intentionally does not support the increment (`++`) and decrement (`--`) operators.
+
+### Reason 1: Simplicity
+
+Python follows the principle:
+
+> "There should be one—and preferably only one—obvious way to do it."
+
+Instead of
+
+```java
+i++;
+```
+
+Python uses
+
+```python
+i += 1
+```
+
+This syntax is simpler and easier to understand.
+
+---
+
+### Reason 2: Integers Are Immutable
+
+Python integers cannot be modified in place.
+
+Example:
+
+```python
+a = 5
+a += 1
+```
+
+Python creates a **new integer object** with value `6` and makes `a` refer to it.
+
+---
+
+### Reason 3: Avoid Confusing Expressions
+
+Expressions like
+
+```java
+x = y++ + ++y;
+```
+
+are difficult to understand and may lead to programming errors.
+
+Python avoids such expressions completely.
+
+---
+
+### Interesting Fact
+
+Python accepts
+
+```python
+++x
+```
+
+but it **does not increment** `x`.
+
+It is interpreted as
+
+```python
++(+x)
+```
+
+Example
+
+```python
+x = 5
+
+print(++x)
+```
+
+Output
+
+```
+5
+```
+
+---
+
+# Assignment 6
+
+## Do All Relational Operators Have the Same Precedence?
+
+No.
+
+Java divides comparison operators into **two precedence levels**.
+
+### Higher Precedence
+
+```
+<
+>
+<=
+>=
+```
+
+These operators have the same precedence.
+
+### Lower Precedence
+
+```
+==
+!=
+```
+
+These also have the same precedence, but **lower than** `<`, `>`, `<=`, and `>=`.
+
+### Example
+
+```java
+System.out.println(2 + 3 > 4);
+```
+
+Evaluation
+
+```
+2 + 3
+
+↓
+
+5
+
+↓
+
+5 > 4
+
+↓
+
+true
+```
+
+---
+
+Example
+
+```java
+System.out.println(10 > 5 == true);
+```
+
+Evaluation
+
+```
+10 > 5
+
+↓
+
+true == true
+
+↓
+
+true
+```
+
+---
+
+Therefore,
+
+```
+Arithmetic Operators
+
+↓
+
+Relational Operators
+(< > <= >=)
+
+↓
+
+Equality Operators
+(== !=)
+
+↓
+
+Logical Operators
+
+↓
+
+Assignment Operator
+```
+
+---
+
+# Assignment 7
+
+## What Are the Minimum Relational Operators Using Which All Others Can Be Implemented?
+
+Only two operators are sufficient.
+
+```
+<
+==
+```
+
+Using these two operators, every other relational operator can be constructed.
+
+---
+
+### Greater Than
+
+```
+a > b
+
+↓
+
+b < a
+```
+
+---
+
+### Less Than or Equal To
+
+```
+a <= b
+
+↓
+
+(a < b) || (a == b)
+```
+
+---
+
+### Greater Than or Equal To
+
+```
+a >= b
+
+↓
+
+(b < a) || (a == b)
+```
+
+---
+
+### Not Equal To
+
+```
+a != b
+
+↓
+
+!(a == b)
+```
+
+---
+
+### Verification
+
+Suppose
+
+```
+a = 15
+b = 10
+```
+
+#### Greater Than
+
+```
+15 > 10
+
+↓
+
+10 < 15
+
+↓
+
+true
+```
+
+#### Less Than or Equal
+
+```
+15 <= 10
+
+↓
+
+(15 < 10) || (15 == 10)
+
+↓
+
+false || false
+
+↓
+
+false
+```
+
+#### Greater Than or Equal
+
+```
+15 >= 10
+
+↓
+
+(10 < 15) || (15 == 10)
+
+↓
+
+true || false
+
+↓
+
+true
+```
+
+#### Not Equal
+
+```
+15 != 10
+
+↓
+
+!(15 == 10)
+
+↓
+
+!false
+
+↓
+
+true
+```
