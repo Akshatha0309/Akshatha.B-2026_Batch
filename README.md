@@ -754,3 +754,358 @@ obj1.x_axis
 
 Point p = new Point(3, 4);
 ```
+
+# DAY 4 – Tuesday (07-07-2026)
+
+## Primitive vs Object
+
+### Primitive Variable
+
+```java
+int number = 10;
+```
+
+Here, the variable `number` is a **primitive variable**.
+
+- It stores only the value `10`.
+- It does not contain any additional information or methods.
+
+---
+
+### Primitive Array in C/C++
+
+```c
+int array[10];
+```
+
+In **C/C++**, an array is also considered **primitive**.
+
+- It contains only 10 integer elements.
+- No methods or additional information are associated with it.
+
+---
+
+### Array in Java
+
+```java
+int[] array = new int[10];
+```
+
+In **Java**, an array is an **object**.
+
+- It stores integer elements.
+- It also contains additional information such as its length.
+- Since it is an object, it inherits features from Java's object model.
+
+---
+
+# High Cohesion (Single Responsibility Principle - SRP)
+
+A solution should solve **only one problem at a time**.
+
+> **Do one job at a time.**
+
+Every class, function, or method should have only one responsibility.
+
+---
+
+# SOLID Principles
+
+SOLID is a set of five object-oriented design principles that help build maintainable and scalable software.
+
+- **S** – Single Responsibility Principle (SRP)
+- **O** – Open/Closed Principle (OCP)
+- **L** – Liskov Substitution Principle (LSP)
+- **I** – Interface Segregation Principle (ISP)
+- **D** – Dependency Inversion Principle (DIP)
+
+---
+
+# Naming Variables
+
+## Generic Information
+
+```java
+int number;
+```
+
+The name is very general.
+
+---
+
+## Specific Information
+
+```java
+int age;
+```
+
+The variable represents an age.
+
+---
+
+## Specialized Information
+
+```java
+int student_age;
+```
+
+The variable clearly represents a student's age.
+
+---
+
+# Class Example
+
+```java
+class StudentAge {
+
+    int age;
+    int maxAge;
+    int minAge;
+
+}
+```
+
+Objects:
+
+```java
+StudentAge vtu_age;
+```
+
+```text
+Minimum Age = 18
+Maximum Age = 60
+```
+
+```java
+StudentAge jntu_age;
+```
+
+```text
+Minimum Age = 16
+Maximum Age = 80
+```
+
+---
+
+# Practice Problems
+
+## Problem 1
+
+Check whether a given year is a **Leap Year**.
+
+---
+
+## Problem 2
+
+Check whether a given number is a **Perfect Square**.
+
+---
+
+## Problem 3
+
+Accept the average score from the user and display the result.
+
+| Marks | Result |
+|--------|--------|
+| 0 – 49 | Fail |
+| 50 – 69 | Second Class |
+| 70 – 89 | First Class |
+| 90 – 100 | Distinction |
+
+---
+
+# Steps to Solve a Problem
+
+## Step 1: Understand the Problem
+
+- Read the problem carefully.
+- Remove unnecessary information.
+- Identify the **Input (I/P)**.
+- Identify the **Output (O/P)**.
+- Understand all important conditions.
+
+---
+
+## Step 2: Build the Solution
+
+Develop the logic using:
+
+- Trial and Error
+- Formula
+- Algorithm
+
+> Avoid thinking about programming syntax at this stage.
+
+---
+
+## Step 3: Write the Algorithm
+
+Write a step-by-step solution.
+
+Each step should be:
+
+- Finite
+- Simple
+- Unambiguous
+- Follow the **Single Responsibility Principle (SRP)**
+
+---
+
+## Step 4: Write the Pseudocode (Fake Code)
+
+Convert the algorithm into simple programming-like statements.
+
+---
+
+## Step 5: Write the Program
+
+Implement the pseudocode in the desired programming language.
+
+---
+
+## Step 6: Validate and Optimize (Optional)
+
+- Test the program.
+- Verify the correctness.
+- Check efficiency.
+- Optimize the solution if possible.
+
+---
+
+# Assignment 8
+
+Assignment 8 was given.
+
+---
+
+# Evolution of Programming Languages
+
+## 1. Machine Language
+
+- First generation language.
+- Written in binary (0 and 1).
+- Directly understood by the computer.
+- Very difficult for humans.
+
+---
+
+## 2. Human-Friendly Language (Assembly Language)
+
+- Uses mnemonics instead of binary.
+- Easier than machine language.
+- Requires an assembler.
+
+---
+
+## 3. Domain-Oriented Languages
+
+Languages developed for specific domains.
+
+Examples:
+
+- COBOL
+- FORTRAN
+
+Initially, programming languages were mainly domain-specific.
+
+---
+
+## 4. Domain-Friendly Languages
+
+Languages designed for general-purpose programming.
+
+Examples:
+
+- C
+- Pascal
+
+These languages made programming easier for developers.
+
+---
+
+## 5. Object-Oriented Programming Languages (OOPL)
+
+Examples:
+
+- Simula 67
+- C++ (C with Classes)
+
+These languages introduced concepts such as:
+
+- Objects
+- Classes
+- Inheritance
+- Polymorphism
+- Encapsulation
+
+---
+
+# Evolution of C++
+
+```
+C
+        +
+Object-Oriented Concepts
+        ↓
+      C++
+```
+
+C++ extended the C language by introducing object-oriented programming concepts, mainly through inheritance.
+
+---
+
+# Relationship Between C and C++
+
+Every **C program** is also a **C++ program**.
+
+However,
+
+**Every C++ program is NOT a C program.**
+
+Reason:
+
+- C++ is a **superset** of C.
+- C is a **subset** of C++.
+
+```
+C ⊂ C++
+```
+
+---
+
+# Limitations of C++
+
+Some features of C++ made it less suitable as a strict object-oriented language.
+
+Examples include:
+
+- Friend functions
+- Private inheritance
+- Global variables
+- Global functions
+- Operator overloading
+- Objects created in the stack area
+
+Because of these issues, software experts wanted a **Strict Object-Oriented Programming Language**.
+
+---
+
+# Introduction of Java
+
+Java was introduced to overcome many of the limitations of C++.
+
+Java provides:
+
+- Strict object-oriented programming (except primitive data types)
+- Platform independence
+- Automatic memory management
+- Better security
+- Simpler syntax
+
+---
+
+# Assignments
+
+- Assignment 9 was given.
+- Assignment 10 was given.
+- Assignment 11 was given.

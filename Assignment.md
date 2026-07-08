@@ -889,3 +889,457 @@ true
 
 true
 ```
+
+
+# Assignment 7: What Are the Minimum Relational Operators Using Which All Other Relational Operators Can Be Implemented?
+
+## Answer
+
+The minimum relational operators required are:
+
+```text
+<
+==
+```
+
+Using these two operators, all other relational operators can be implemented.
+
+| Operator | Equivalent Expression |
+|----------|-----------------------|
+| `>` | `b < a` |
+| `<=` | `(a < b) || (a == b)` |
+| `>=` | `(b < a) || (a == b)` |
+| `!=` | `!(a == b)` |
+
+### Examples
+
+```java
+a > b
+```
+
+Equivalent:
+
+```java
+b < a
+```
+
+---
+
+```java
+a <= b
+```
+
+Equivalent:
+
+```java
+(a < b) || (a == b)
+```
+
+---
+
+```java
+a >= b
+```
+
+Equivalent:
+
+```java
+(b < a) || (a == b)
+```
+
+---
+
+```java
+a != b
+```
+
+Equivalent:
+
+```java
+!(a == b)
+```
+
+## Conclusion
+
+Using only **`<`** and **`==`**, along with logical operators (`||` and `!`), all other relational operators can be implemented.
+
+---
+
+# Assignment 8: What is Pythonic? What is PEP 8?
+
+## What is Pythonic?
+
+**Pythonic** refers to writing code in a way that follows the philosophy, style, and best practices of Python.
+
+Pythonic code is:
+
+- Simple
+- Readable
+- Elegant
+- Easy to maintain
+
+Instead of writing code like other programming languages, Python encourages using its built-in features.
+
+### Example
+
+**Non-Pythonic**
+
+```python
+numbers = [1, 2, 3, 4, 5]
+squares = []
+
+for n in numbers:
+    squares.append(n * n)
+
+print(squares)
+```
+
+**Pythonic**
+
+```python
+numbers = [1, 2, 3, 4, 5]
+squares = [n * n for n in numbers]
+
+print(squares)
+```
+
+The second approach is shorter, cleaner, and easier to read.
+
+---
+
+## What is PEP 8?
+
+**PEP 8** stands for **Python Enhancement Proposal 8**.
+
+It is the official **Style Guide for Python Code**.
+
+PEP 8 provides guidelines for writing readable and consistent Python programs.
+
+### Some Important PEP 8 Rules
+
+- Use **4 spaces** for indentation.
+- Variable and function names should use **snake_case**.
+- Class names should use **PascalCase**.
+- Constants should be written in **UPPER_CASE**.
+- Keep line length within **79 characters**.
+- Add blank lines between functions and classes.
+- Write meaningful variable names.
+
+### Example
+
+Good:
+
+```python
+student_name = "Akshatha"
+
+def calculate_total():
+    pass
+```
+
+Bad:
+
+```python
+studentName="Akshatha"
+
+def CalculateTotal():
+ pass
+```
+
+---
+
+## Conclusion
+
+- **Pythonic** means writing clean, readable, and efficient Python code.
+- **PEP 8** is the official coding style guide that helps programmers write consistent Python code.
+
+---
+
+# Assignment 9: Evolution of Programming Languages
+
+Programming languages have evolved over time to make programming easier, faster, and more efficient.
+
+## 1. First Generation Language (1GL)
+
+- Machine Language
+- Uses only binary numbers (0 and 1)
+- Directly understood by the computer
+- Difficult to write and debug
+
+Example:
+
+```text
+10110010 00101100
+```
+
+---
+
+## 2. Second Generation Language (2GL)
+
+- Assembly Language
+- Uses mnemonics instead of binary
+- Requires an Assembler
+
+Example:
+
+```assembly
+MOV AX, BX
+ADD AX, 5
+```
+
+---
+
+## 3. Third Generation Language (3GL)
+
+- High-Level Languages
+- Easy to read and write
+- Machine independent
+
+Examples:
+
+- C
+- C++
+- Java
+- Python
+- C#
+- Pascal
+
+Example:
+
+```python
+print("Hello World")
+```
+
+---
+
+## 4. Fourth Generation Language (4GL)
+
+- Designed for database and business applications
+- Requires fewer lines of code
+
+Examples:
+
+- SQL
+- MATLAB
+- R
+
+Example:
+
+```sql
+SELECT * FROM Student;
+```
+
+---
+
+## 5. Fifth Generation Language (5GL)
+
+- Used in Artificial Intelligence and Logic Programming
+- Focuses on solving problems using constraints
+
+Examples:
+
+- Prolog
+- Mercury
+
+---
+
+## Evolution Summary
+
+| Generation | Language Type | Examples |
+|------------|---------------|----------|
+| 1GL | Machine Language | Binary Code |
+| 2GL | Assembly Language | Assembly |
+| 3GL | High-Level Language | C, Java, Python |
+| 4GL | Database/Application Language | SQL, MATLAB |
+| 5GL | AI and Logic Programming | Prolog |
+
+---
+
+## Conclusion
+
+Programming languages evolved from machine-level programming to modern AI-oriented languages, making software development easier, faster, and more productive.
+
+---
+
+# Assignment 10: Why Is There No Function Overloading in Python?
+
+## What is Function Overloading?
+
+Function overloading means defining multiple functions with the **same name** but **different parameters**.
+
+Example in Java:
+
+```java
+add(int a, int b)
+
+add(int a, int b, int c)
+```
+
+---
+
+## Why Doesn't Python Support Function Overloading?
+
+Python does not support traditional function overloading because:
+
+### 1. Functions are Objects
+
+Each function name refers to an object.
+
+If another function with the same name is defined, it replaces the previous one.
+
+Example:
+
+```python
+def add(a, b):
+    return a + b
+
+def add(a, b, c):
+    return a + b + c
+
+print(add(2, 3, 4))
+```
+
+The first function is overwritten by the second one.
+
+---
+
+### 2. Dynamic Typing
+
+Python determines parameter types at runtime.
+
+A single function can accept different types.
+
+Example:
+
+```python
+def add(a, b):
+    return a + b
+
+print(add(2, 3))
+print(add(2.5, 3.5))
+print(add("Hello ", "World"))
+```
+
+---
+
+### 3. Default and Variable-Length Arguments
+
+Python achieves similar functionality using default values and `*args`.
+
+Example:
+
+```python
+def add(*numbers):
+    return sum(numbers)
+
+print(add(10, 20))
+print(add(10, 20, 30))
+print(add(10, 20, 30, 40))
+```
+
+---
+
+## Conclusion
+
+Python does not need function overloading because it supports:
+
+- Dynamic typing
+- Default arguments
+- Variable-length arguments (`*args`)
+
+These features provide the flexibility of overloading without requiring multiple function definitions.
+
+---
+
+# Assignment 11: Why Is There No Implicit Type Casting in Python?
+
+## What is Type Casting?
+
+Type casting means converting one data type into another.
+
+Example:
+
+```text
+Integer → Float
+Float → Integer
+String → Integer
+```
+
+---
+
+## Implicit Type Casting
+
+Implicit type casting means the programming language automatically converts one data type into another without programmer intervention.
+
+Example in Java:
+
+```java
+int x = 10;
+
+double y = x;
+```
+
+Here, Java automatically converts `int` to `double`.
+
+---
+
+## Why Doesn't Python Support Implicit Type Casting?
+
+Python avoids implicit type casting to prevent data loss and unexpected behavior.
+
+Python follows the principle:
+
+> **"Explicit is better than implicit."**
+
+This is one of the principles from **The Zen of Python**.
+
+---
+
+### Example
+
+```python
+num = "10"
+
+print(num + 5)
+```
+
+Output:
+
+```text
+TypeError
+```
+
+Python does not automatically convert the string `"10"` into an integer.
+
+Instead, the programmer must write:
+
+```python
+num = "10"
+
+print(int(num) + 5)
+```
+
+Output:
+
+```text
+15
+```
+
+---
+
+## Advantages
+
+- Prevents accidental errors.
+- Improves code readability.
+- Makes data conversion explicit.
+- Reduces unexpected program behavior.
+
+---
+
+## Conclusion
+
+Python does not perform implicit type casting because:
+
+- It avoids ambiguity.
+- It improves program safety.
+- It follows the principle **"Explicit is better than implicit."**
+- Programmers must explicitly convert data types using functions such as `int()`, `float()`, and `str()`.
