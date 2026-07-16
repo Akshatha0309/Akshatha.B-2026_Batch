@@ -998,7 +998,7 @@ print(squares)
 
 ```python
 numbers = [1, 2, 3, 4, 5]
-squares = [n * n for n in numbers]
+squares = [n * n for n in numbers] //List Comprehension.
 
 print(squares)
 ```
@@ -1343,3 +1343,4 @@ Python does not perform implicit type casting because:
 - It improves program safety.
 - It follows the principle **"Explicit is better than implicit."**
 - Programmers must explicitly convert data types using functions such as `int()`, `float()`, and `str()`.
+

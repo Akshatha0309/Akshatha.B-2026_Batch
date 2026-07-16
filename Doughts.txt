@@ -1,0 +1,11 @@
+1.
+    * 
+   *** 
+  ***** 
+********* 
+  ***** 
+   *** 
+    *
+
+2. Assignment questions
+3. Leetcode questions
